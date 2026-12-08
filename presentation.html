@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Vault — Hackathon Presentation</title>
+<style>
+:root{color-scheme:dark;--bg:#101a26;--panel:#1c2c3d;--ink:#f1f5f9;--accent:#65e5bc;--muted:#b4c8d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,2vw,29px)/1.45 system-ui,sans-serif}
+section{min-height:100svh;display:grid;align-content:center;padding:8vh 10vw 14vh}
+section[hidden]{display:none}h1,h2{line-height:1.07;letter-spacing:-.035em;max-width:17ch;margin:.18em 0 .45em}
+h1{font-size:clamp(65px,11vw,150px)}h2{font-size:clamp(39px,6vw,92px)}
+p{max-width:54ch;margin:.45em 0 1em}small,dt{color:var(--accent);font-weight:700}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;max-width:65ch;margin:0}
+dl div{background:var(--panel);border-left:4px solid var(--accent);padding:.75rem 1rem}
+dd{margin:.25em 0 0;color:var(--muted)}ol{max-width:52ch;padding-left:1.3em}li{margin:.4em 0}
+nav{position:fixed;bottom:2vh;right:4vw;display:flex;gap:1rem;align-items:center}
+button{background:var(--panel);color:var(--ink);font:inherit;border:1px solid var(--muted);border-radius:.4rem;padding:.25rem .6rem}
+button:disabled{opacity:.45}@media print{section,section[hidden]{display:grid;page-break-after:always;min-height:90vh}nav{display:none}}
+</style>
+<section><small>SZABIST UNIVERSITY LARKANA · HACKATHON</small><h1>Finance Vault</h1><p>A local workspace for tracking personal spending and checking whether it fits your budget.</p></section>
+<section hidden><h2>From entries to decisions</h2><dl><div><dt>Record</dt><dd>Log income and expenses with dates, categories and descriptions.</dd></div><div><dt>Compare</dt><dd>Check actual spending against weekly or monthly limits.</dd></div><div><dt>Review</dt><dd>Filter trends and download a period report.</dd></div></dl></section>
+<section hidden><h2>How the app is built</h2><dl><div><dt>Streamlit</dt><dd>Account forms, transactions, budgets and analytics.</dd></div><div><dt>Python services</dt><dd>Authentication, validation, money calculations and export.</dd></div><div><dt>SQLite</dt><dd>Relational records with ownership filters and category constraints.</dd></div></dl></section>
+<section hidden><h2>Accurate amounts, separate accounts</h2><dl><div><dt>Amounts</dt><dd>Store values in paisa. Compare spending directly with each budget limit.</dd></div><div><dt>Account access</dt><dd>Hash passwords with scrypt and validate signed, expiring JWTs for protected operations.</dd></div><div><dt>Data ownership</dt><dd>Scope transaction and budget queries, edits and exports to the authenticated user.</dd></div></dl></section>
+<section hidden><h2>What the tests verify</h2><ol><li>Transactions persist and totals reconcile across date ranges.</li><li>PKR 9,999, 10,000 and 10,001 yield distinct states against a PKR 10,000 limit.</li><li>Expired and invalid tokens fail. Two users see separate transactions, budgets and exports.</li><li>GitHub Actions is configured to run the suite on pushes and pull requests.</li></ol></section>
+<section hidden><h2>Live walkthrough</h2><ol><li>Sign in as a fictional user and inspect this month’s budget.</li><li>Add or edit a transaction. Check the dashboard and period CSV.</li><li>Switch accounts to show separate records.</li><li>Add a boundary assertion and rerun the budget test.</li></ol></section>
+<nav aria-label="Slides"><button id="prev" type="button">Previous</button><span id="counter" aria-live="polite"></span><button id="next" type="button">Next</button></nav>
+<script>
+const slides = [...document.querySelectorAll("section")];
+const prev = document.querySelector("#prev");
+const next = document.querySelector("#next");
+const counter = document.querySelector("#counter");
+let current = 0;
+function show(index) {
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => { slide.hidden = i !== current; });
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  counter.textContent = (current + 1) + " / " + slides.length;
+}
+prev.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
+addEventListener("keydown", event => {
+  if (event.key === "ArrowRight") show(current + 1);
+  if (event.key === "ArrowLeft") show(current - 1);
+});
+show(0);
+</script>
+</html>
