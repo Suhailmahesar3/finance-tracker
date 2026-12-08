@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'">
+<link rel="stylesheet" href="app.css">
+<style>
+html,body{margin:0;background:#f1f5f9}
+#root>div{min-height:0}
+#sync{position:fixed;bottom:8px;right:12px;color:#334155;background:white;border-radius:10px;padding:5px 10px;font:12px system-ui;z-index:9999}
+#sync:empty{display:none}
+</style>
+</head>
+<body><div id="root"></div><div id="sync" role="status"></div>
+<script src="vendor.js"></script><script src="tracker.js"></script><script src="bridge.js"></script>
+</body></html>

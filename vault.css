@@ -1,0 +1,54 @@
+.stApp {
+  background: radial-gradient(ellipse at 17% 0%, #e5e7ff 0%, transparent 45%),
+              radial-gradient(ellipse at 94% 12%, #d8f1ee 0%, transparent 41%),
+              linear-gradient(135deg, #f1f5f9, #e5e7eb);
+}
+[data-testid="stHeader"] { display: none; }
+[data-testid="stMainBlockContainer"] { max-width: 1320px; padding-top: 2.25rem; }
+.st-key-vault_header, [class*="st-key-vault_panel_"] {
+  border: 1px solid #ffffffd9; padding: 1.1rem;
+  border-radius: 24px; background: #ffffffd9;
+  box-shadow: 0 12px 36px #0f172a0a;
+}
+[data-testid="stForm"] { padding: 0; border: 0; }
+.st-key-login_card {
+  max-width: 448px; margin: clamp(1rem, 9vh, 6rem) auto 0; padding: 2rem;
+  border-radius: 24px; background: #fffffff0; box-shadow: 0 24px 60px #0f172a26;
+}
+.st-key-login_card h1, .st-key-login_card [data-testid="stCaptionContainer"] { text-align: center; }
+.st-key-login_card h1 { font-size: 1.3rem; padding: 0; }
+.st-key-login_card .vault-mark { margin: 0 auto; width: 56px; height: 56px; }
+.vault-mark {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px;
+  color: #4f46e5; background: #eef2ff; box-shadow: inset 0 0 0 1px #e0e7ff;
+  font-size: 2rem; line-height: 1;
+}
+.vault-brand { display: flex; gap: 1rem; align-items: center; }
+.vault-brand h1 { font-size: 1.15rem; color: #0f172a; padding: 0; margin: 0; }
+.vault-brand p { color: #64748b; font-size: .78rem; margin: .25rem 0 0; }
+.vault-balance {
+  background: #0f172a; color: #6ee7b7; padding: .55rem .9rem; border-radius: 13px;
+  display: grid; gap: .15rem; min-width: max-content;
+}
+.vault-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; }
+.vault-metric {
+  background: #ffffffe0; border: 1px solid #fff; border-radius: 16px;
+  box-shadow: 0 8px 25px #0f172a08; display: grid; gap: .3rem; padding: .95rem;
+}
+.vault-metric span, .vault-balance span { font-size: .68rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 750; }
+.vault-metric strong, .vault-balance strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.vault-metric.income, .vault-metric.savings { color: #047857; }
+.vault-metric.expenses { color: #be123c; }
+.st-key-vault_nav label {
+  background: #ffffffcc; border: 1px solid #e2e8f0; border-radius: 12px;
+  padding: .55rem .8rem; margin-right: .2rem;
+}
+.st-key-vault_nav label:has(input:checked) { background: #0f172a; border-color: #0f172a; }
+.st-key-vault_nav label:has(input:checked) p { color: #fff; }
+.st-key-vault_nav label p { font-size: .8rem; font-weight: 700; }
+[class*="st-key-vault_panel_"] h3 { font-size: 1rem; font-weight: 700; padding-top: .2rem; }
+.stButton button, .stFormSubmitButton button, .stDownloadButton button { border-radius: 12px; font-weight: 650; }
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding: 1.1rem; }
+  .st-key-login_card { padding: 1rem; }
+}
