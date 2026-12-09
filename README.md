@@ -4,6 +4,8 @@
 
 A local personal finance app for the **SZABIST University Larkana hackathon**. Track cash and digital balances in Pakistani rupees, set category budgets, and trace a spending alert back to the transactions that triggered it.
 
+[Download the narrated demo (MP4, 2:57, 12.4 MB)](https://github.com/Suhailmahesar3/finance-tracker/raw/main/docs/Finance-Tracker-Demo.mp4)
+
 [Quick start](#quick-start) · [Demo](#try-the-fictional-demo) · [Backend](#how-a-save-works) · [Tests](#run-the-tests) · [Six-slide presentation](presentation.html)
 
 ## Quick start
